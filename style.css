@@ -1,0 +1,293 @@
+/* General Reset */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    color: white;
+    background: black;
+}
+
+/* Navbar */
+.navbar {
+    width: 100%;
+    background: rgba(0, 0, 0, 0.7);
+    padding: 15px 0;
+    position: fixed;
+    top: 0;
+    z-index: 1000;
+}
+
+.nav-container {
+    width: 90%;
+    margin: auto;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+
+.logo {
+    font-size: 1.8em;
+    font-weight: bold;
+    color: white;
+    text-decoration: none;
+}
+
+.nav-links {
+    display: flex;
+    gap: 20px;
+}
+
+.nav-link {
+    color: white;
+    text-decoration: none;
+    font-size: 1.1em;
+    transition: color 0.3s;
+}
+
+.nav-link:hover {
+    color: #ff5722;
+}
+
+/* Search Bar */
+.search-bar {
+    display: flex;
+    align-items: center;
+    background: white;
+    border-radius: 20px;
+    overflow: hidden;
+}
+
+.search-bar input {
+    border: none;
+    outline: none;
+    padding: 8px 12px;
+    font-size: 1em;
+    width: 180px;
+}
+
+.search-bar button {
+    background: #ff5722;
+    border: none;
+    padding: 8px 12px;
+    cursor: pointer;
+    font-size: 1em;
+    color: white;
+    transition: background 0.3s;
+}
+
+.search-bar button:hover {
+    background: #e64a19;
+}
+
+/* Mobile Responsiveness */
+@media (max-width: 768px) {
+    .search-bar input {
+        width: 120px;
+        font-size: 0.9em;
+    }
+}
+
+
+.auth-buttons {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.login-btn, .register-btn {
+    background: #ff5722;
+    padding: 8px 15px;
+    border-radius: 5px;
+    color: white;
+    text-decoration: none;
+    transition: background 0.3s;
+}
+
+.login-btn:hover, .register-btn:hover {
+    background: #e64a19;
+}
+
+/* Dropdown */
+.dropdown {
+    position: relative;
+    display: inline-block;
+}
+
+.dropbtn {
+    background: #2196f3;
+    color: white;
+    padding: 8px 15px;
+    font-size: 1em;
+    border: none;
+    cursor: pointer;
+    border-radius: 5px;
+}
+
+.dropdown-content {
+    display: none;
+    position: absolute;
+    background: rgba(0, 0, 0, 0.9);
+    min-width: 120px;
+    z-index: 1;
+    border-radius: 5px;
+}
+
+.dropdown-content a {
+    color: white;
+    padding: 10px;
+    text-decoration: none;
+    display: block;
+}
+
+.dropdown-content a:hover {
+    background: #333;
+}
+
+.dropdown:hover .dropdown-content {
+    display: block;
+}
+
+/* Video Background */
+#bg-video {
+    position: fixed;
+    right: 0;
+    bottom: 0;
+    min-width: 100%;
+    min-height: 100%;
+    z-index: -1;
+}
+
+/* Page Content */
+.content {
+    padding-top: 100px;
+    text-align: center;
+}
+
+.content h1 {
+    font-size: 3em;
+    margin-bottom: 20px;
+}
+
+/* Latest Deals */
+.latest-deals {
+    text-align: center;
+    background: rgba(0, 0, 0, 0.6);
+    padding: 40px 20px;
+    margin: 40px auto;
+    width: 80%;
+    border-radius: 10px;
+}
+
+.latest-deals h2 {
+    font-size: 2em;
+    margin-bottom: 10px;
+}
+
+.latest-deals p {
+    font-size: 1.2em;
+    margin-bottom: 20px;
+}
+
+.deal-buttons {
+    display: flex;
+    justify-content: center;
+    gap: 15px;
+}
+
+.deal-buttons .btn {
+    display: inline-block;
+    padding: 12px 25px;
+    font-size: 1.1em;
+    color: white;
+    border-radius: 5px;
+    text-decoration: none;
+    transition: background 0.3s;
+}
+
+.shop-now {
+    background: #ff5722;
+}
+
+.shop-now:hover {
+    background: #e64a19;
+}
+
+.about-us {
+    background: #2196f3;
+}
+
+.about-us:hover {
+    background: #1976d2;
+}
+
+.alert-box {
+  position: fixed;
+  inset: 0;
+  top: 35px;
+  margin: 0 auto;
+  width: 350px;
+  height: 70px;
+  background: #fff;
+  border-radius: 6px;
+  padding: 0 15px;
+  z-index: 100;
+  overflow: hidden;
+  transform: translateY(calc(-100% - 35px));
+  transition: .5s ease;
+}
+
+.alert-box.show {
+  transform: translateY(0);
+}
+
+.alert {
+  display: flex;
+  align-items: center;
+  height: 100%;
+  color: #222;
+  font-weight: 500;
+}
+
+.alert::after {
+  content: '';
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: 100%;
+  height: 5px;
+  background: #0abf30;
+  animation: progress 6s linear forwards;
+}
+
+.alert.error::after {
+  background: #f00;
+}
+
+@keyframes progress{
+  100%{
+    width: 0;
+  }
+}
+
+.alert i {
+  font-size: 35px;
+  color: #0abf30;
+  margin-right: 8px;
+}
+
+.alert.error {
+  color: #f00;
+}
+
+/* FOOTER */
+footer {
+  text-align: center;
+  padding: 20px;
+  background: #222;
+  color: #fff;
+  margin-top: 40px;
+}
